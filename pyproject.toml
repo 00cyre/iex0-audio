@@ -1,0 +1,28 @@
+[project]
+name = "iex0-audio"
+version = "0.1.0"
+description = "Multi-model text-to-audio and audio-to-audio Gradio interface for Apple Silicon"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "torch",
+  "torchaudio",
+  "torchsde",       # required by Stable Audio Open's CosineDPMSolverMultistepScheduler
+  "diffusers>=0.30",
+  "transformers>=4.48",
+  "accelerate",
+  "sentencepiece",
+  "protobuf",
+  "soundfile",
+  "librosa",
+  "numpy",
+  "gradio>=5.0",
+  "huggingface_hub",
+]
+
+# Stable Audio 3 is NOT installable as a uv extra — the upstream repo pins
+# torch==2.7.1+cu126 (CUDA-only), which won't resolve on Apple Silicon.
+# Install it manually into the venv with --no-deps; see `just sync-sa3`.
+
+[tool.uv]
+package = false

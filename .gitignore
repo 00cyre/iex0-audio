@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+outputs/
+.uv-cache/
+uv.lock
+.DS_Store
